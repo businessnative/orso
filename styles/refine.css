@@ -1,0 +1,728 @@
+/* ORSÓ — tipográfiai finomhangolás (utolsóként töltődik be)
+   Címek: Cormorant Garamond – vékony, magas kontrasztú, klasszikus.
+   Szöveg és címkék: Hanken Grotesk – a címkék ritkított nagybetűvel. */
+
+:root {
+  --font-mono: var(--font-sans);
+  --radius: 2px;
+  --fs-display: clamp(3.7rem, 10vw, 10.5rem);
+  --fs-h1: clamp(3.1rem, 6.8vw, 6.4rem);
+  --fs-h2: clamp(2.4rem, 4.8vw, 4.4rem);
+  --fs-h3: clamp(1.55rem, 2.2vw, 2rem);
+  --fs-lead: clamp(1.08rem, 1.3vw, 1.25rem);
+  --fs-label: 0.68rem;
+}
+
+body {
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+
+.display,
+.h1,
+.h2 {
+  font-weight: 300;
+  letter-spacing: -0.022em;
+  line-height: 0.94;
+}
+.display {
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+}
+.h2 {
+  line-height: 0.98;
+}
+.h3 {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+/* a kiemelés dőlt betű, nem szín – a színt a ruhák hozzák */
+.display em,
+.h1 em,
+.h2 em,
+.h3 em,
+.dye .h2 em,
+.visit .h2 em,
+.dyes .h2 em,
+.process .h2 em,
+.footer__title em {
+  color: inherit;
+  font-weight: 300;
+}
+
+.lead {
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+.eyebrow,
+.mono {
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+.eyebrow::before {
+  width: 28px;
+}
+
+/* kis méretű serif: fél fokozattal erősebb, hogy ne vékonyodjon el */
+.pcard__name,
+.line__name,
+.looks__name,
+.looks__panel-head h3,
+.summary__title,
+.summary__name,
+.drawer__head h2,
+.acc summary,
+.fs legend,
+.hero__steps strong,
+.offcuts__item span,
+.process__steps h3,
+.mobile-menu__link {
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+.pcard__name {
+  font-size: clamp(1.3rem, 1.7vw, 1.6rem);
+}
+.line__name,
+.looks__name,
+.summary__name {
+  font-size: 1.25rem;
+}
+.acc summary {
+  font-size: 1.4rem;
+}
+.fs legend,
+.summary__title,
+.drawer__head h2,
+.looks__panel-head h3 {
+  font-size: 1.7rem;
+}
+.hero__steps strong {
+  font-size: 1.35rem;
+}
+.offcuts__item span {
+  font-size: 1.3rem;
+}
+.drawer__sum strong,
+.summary__total strong,
+.looks__bundle strong {
+  font-weight: 400;
+  font-size: 2.1rem;
+  letter-spacing: -0.01em;
+}
+.stat__num,
+.timeline__year,
+.product__title,
+.manifesto__text,
+.dye__plant h3,
+.dyes__list h3,
+.visit__card address,
+.contact__info address,
+.drawer__empty-title {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.manifesto__text {
+  font-size: clamp(2.1rem, 4.7vw, 4.6rem);
+  line-height: 1.04;
+}
+.product__title {
+  font-size: clamp(3.2rem, 6vw, 5.6rem);
+  line-height: 0.9;
+}
+.product__title span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.wordmark {
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  font-size: 1.55rem;
+}
+.footer__mark .wordmark {
+  font-weight: 300;
+}
+.marquee li {
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+}
+
+/* gombok: ritkított kiskapitális, szögletes – csendes luxus */
+.btn {
+  min-height: 54px;
+  padding: 0 32px;
+  border-radius: var(--radius);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.btn--sm {
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 0.68rem;
+}
+.product__add {
+  font-size: 0.76rem;
+  min-height: 60px;
+}
+.link {
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding-bottom: 5px;
+}
+.header__link,
+.header__cart {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.header__count {
+  letter-spacing: 0;
+}
+.announce {
+  letter-spacing: 0.2em;
+  font-size: 0.64rem;
+  font-weight: 500;
+}
+.pcard__badge,
+.hero__chips span {
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  border-radius: var(--radius);
+}
+.pcard__price,
+.product__price,
+.line__price {
+  letter-spacing: 0.02em;
+}
+
+/* ---------- mikrointerakciók ---------- */
+
+:root {
+  interpolate-size: allow-keywords;
+}
+
+/* mágneses gombok: a gomb pár képpontot „odahúz" a mutató felé */
+.btn,
+.looks__plus,
+.tryon__arrow,
+.qadd__toggle {
+  translate: var(--mx, 0) var(--my, 0);
+  transition-property: color, border-color, background, transform, translate, opacity;
+  transition-duration: 0.45s;
+  transition-timing-function: var(--ease);
+}
+
+/* görgetéscsík a fejléc alján */
+.header__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--madder);
+  transform: scaleX(var(--scroll, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* a kosárszámláló megpattan, amikor új darab kerül bele */
+.header__count[data-bump="true"] {
+  animation: count-bump 0.7s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+@keyframes count-bump {
+  0% {
+    transform: scale(0.5);
+  }
+  55% {
+    transform: scale(1.28);
+  }
+}
+
+/* lenyíló részletek: a tartalom puhán nyílik */
+.acc details::details-content {
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    block-size 0.55s var(--ease),
+    opacity 0.45s var(--ease),
+    content-visibility 0.55s allow-discrete;
+}
+.acc details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+.acc summary {
+  transition: color 0.3s, padding-left 0.45s var(--ease);
+}
+.acc summary:hover {
+  padding-left: 8px;
+}
+
+/* termékkártya: enyhe dőlés + a fotó ellenmozgása */
+.pcard__media {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.6s var(--ease);
+  background: radial-gradient(120% 90% at 50% 38%, #f4f4f2, #ebebe8);
+}
+.pcard__media::before {
+  display: none;
+}
+.pcard__garment {
+  inset: 6% 8% 4%;
+  translate: var(--px, 0) var(--py, 0);
+  transition:
+    transform 0.9s var(--ease),
+    opacity 0.6s var(--ease),
+    filter 0.6s var(--ease),
+    translate 0.6s var(--ease);
+}
+.pcard__pattern {
+  background: rgb(244 244 242 / 0.6);
+}
+
+/* gyors kosár a kártyán */
+.qadd {
+  position: absolute;
+  right: 12px;
+  /* a kártya képterületének aljához igazítva: 4:5 arány */
+  top: calc(100cqw * 1.25 - 56px);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pcard {
+  container-type: inline-size;
+}
+.qadd__toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 8px 22px -10px rgb(15 15 15 / 0.5);
+  opacity: 0;
+  transform: scale(0.7);
+}
+.qadd__toggle svg {
+  transition: transform 0.45s var(--ease);
+}
+.qadd[data-open="true"] .qadd__toggle svg {
+  transform: rotate(45deg);
+}
+.pcard:hover .qadd__toggle,
+.pcard:focus-within .qadd__toggle,
+.qadd[data-open="true"] .qadd__toggle,
+.qadd[data-done="true"] .qadd__toggle {
+  opacity: 1;
+  transform: none;
+}
+.qadd__toggle:hover {
+  background: var(--ink);
+  color: var(--ecru);
+}
+.qadd[data-done="true"] .qadd__toggle {
+  background: var(--moss);
+  color: #fff;
+}
+@media (hover: none) {
+  .qadd__toggle {
+    opacity: 1;
+    transform: none;
+  }
+}
+.qadd__sizes {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 0 8px 22px -10px rgb(15 15 15 / 0.5);
+}
+.qadd__sizes button {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  white-space: nowrap;
+  animation: chip-in 0.45s var(--ease) calc(var(--i) * 35ms) backwards;
+  transition: background 0.25s, color 0.25s;
+}
+.qadd__sizes button:hover {
+  background: var(--ink);
+  color: var(--ecru);
+}
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px) scale(0.8);
+  }
+}
+
+/* méret- és színválasztók: rugalmas visszajelzés */
+.opt__sizes span,
+.dye__chips button,
+.filters__colors button {
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.35s var(--ease),
+    transform 0.4s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.opt__sizes label:active span {
+  transform: scale(0.94);
+}
+.opt__sizes input:checked + span {
+  transform: translateY(-2px);
+}
+.opt__sizes span {
+  border-radius: var(--radius);
+}
+
+/* ---------- hangulatképek ---------- */
+
+.photo {
+  display: grid;
+  gap: 12px;
+}
+.photo__frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--paper-3);
+}
+.photo__img {
+  object-fit: cover;
+  transition: transform 1.6s var(--ease);
+}
+.js .reveal .photo__frame {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.3s var(--ease-io) var(--d, 0ms);
+}
+.js .reveal .photo__img {
+  transform: scale(1.14);
+}
+.js .reveal.is-in .photo__frame {
+  clip-path: inset(0);
+}
+.js .reveal.is-in .photo__img {
+  transform: scale(1);
+}
+a:hover .photo__img,
+.photo:hover .photo__img {
+  transform: scale(1.045);
+}
+.photo figcaption {
+  color: var(--muted);
+}
+
+.campaign__lead {
+  max-width: 38ch;
+}
+.campaign__grid {
+  display: grid;
+  gap: 28px 20px;
+}
+.campaign__item a {
+  display: grid;
+  gap: 14px;
+}
+.campaign__item .photo {
+  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.7s var(--ease);
+}
+.campaign__cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.campaign__cap strong {
+  font-family: var(--font-display), serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  letter-spacing: -0.005em;
+}
+.campaign__cap i {
+  font-style: normal;
+  font-size: 0.84rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+@media (min-width: 900px) {
+  .campaign__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 2.4vw, 40px);
+    align-items: start;
+  }
+  .campaign__item--1 {
+    margin-top: clamp(40px, 7vw, 120px);
+  }
+  .campaign__item--2 {
+    margin-top: clamp(16px, 3vw, 48px);
+  }
+}
+
+/* műterem-szekció: fotó a háttérben, indigó fátyollal */
+.visit__bg {
+  position: absolute;
+  inset: 0;
+}
+.visit__bg .photo,
+.visit__bg .photo__frame {
+  height: 100%;
+  border-radius: 0;
+}
+.visit__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgb(0 0 0 / 0.96) 0%, rgb(0 0 0 / 0.86) 45%, rgb(0 0 0 / 0.5) 100%);
+}
+.visit__pattern {
+  opacity: 0.6;
+}
+
+.offcuts__frame {
+  display: block;
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 8%;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.offcuts__item--0 .offcuts__frame {
+  aspect-ratio: 4 / 5.6;
+  padding: 10%;
+}
+.offcuts__frame .garment {
+  transition: transform 0.9s var(--ease);
+}
+.offcuts__item a:hover .garment {
+  transform: scale(1.04) rotate(-1.2deg);
+}
+
+/* ---------- termékoldal: fotó, nagyító, anyag közelről ---------- */
+
+.product__stage {
+  background: radial-gradient(120% 90% at 50% 36%, #f4f4f2, #e9e9e6);
+}
+.product__pane {
+  padding: 4% 6%;
+}
+.product__pane--zoom .product__garment {
+  transform-origin: var(--zx, 50%) var(--zy, 50%);
+  transition: transform 0.7s var(--ease);
+  animation: garment-in 0.9s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .product__stage[data-view="ruha"] {
+    cursor: zoom-in;
+  }
+  .product__stage[data-view="ruha"]:hover .product__garment {
+    transform: scale(2.1);
+    transition-duration: 0.5s;
+  }
+}
+.product__pane--worn {
+  padding: 0;
+}
+.product__pane--worn .photo,
+.product__pane--worn .photo__frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.product__macro {
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: 520%;
+  background-position: 50% 42%;
+}
+.product__edition {
+  margin-top: 16px;
+  color: var(--madder);
+}
+.product__add .roll {
+  height: 1.4em;
+  line-height: 1.4;
+}
+.product__thumbs button {
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.16em;
+  font-weight: 500;
+}
+.product__thumbs button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
+}
+.product__thumbs button[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+/* kis előnézetek (kosár, szettek, összesítő): a fotó töltse ki a keretet */
+.line__media,
+.looks__thumb,
+.summary__thumb {
+  display: block;
+  overflow: hidden;
+}
+.line__media .garment,
+.looks__thumb .garment,
+.summary__thumb .garment,
+.price__visual .garment,
+.cta-band__garment .garment,
+.notfound__art .garment {
+  filter: drop-shadow(0 6px 6px rgb(15 15 15 / 0.16));
+}
+.hero__photo {
+  will-change: opacity, transform;
+}
+.page-band {
+  margin-bottom: clamp(8px, 2vw, 24px);
+}
+.page-band .photo__frame {
+  max-height: 72vh;
+}
+.split__media--photo {
+  background: none;
+  padding: 0;
+}
+
+/* a fotó kép-elem: a keretet pontos mérettel töltjük ki */
+.pcard__garment {
+  inset: auto;
+  left: 8%;
+  top: 5%;
+  width: 84%;
+  height: 91%;
+}
+
+.product__pane--zoom {
+  display: block;
+  padding: 0;
+}
+.product__pane--zoom .product__garment {
+  position: absolute;
+  left: 7%;
+  top: 4%;
+  width: 86%;
+  height: 92%;
+}
+.dyes__photo {
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+.dyes__photo .photo__frame {
+  background: #0a0a0a;
+}
+
+/* ---------- mobil finomítások (valódi eszközméreten ellenőrizve) ---------- */
+
+.pcard__badge {
+  max-width: calc(100% - 24px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tryon__card-name {
+  font-size: max(12px, calc(var(--cw, 200px) * 0.1));
+}
+.tryon__card-price {
+  font-size: max(10px, calc(var(--cw, 200px) * 0.058));
+  letter-spacing: 0.04em;
+}
+@media (hover: hover) and (pointer: fine) {
+  .product__stage[data-view="ruha"]:hover .product__garment {
+    transform: scale(1.8);
+  }
+}
+@media (pointer: coarse) {
+  /* érintéshez legalább 44 px magas célterület */
+  .link,
+  .opt__link,
+  .line__remove,
+  .summary__back,
+  .drawer__more {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .header__logo {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .filters__colors {
+    gap: 4px;
+  }
+  .filters__colors button {
+    width: 36px;
+    height: 36px;
+    background-clip: content-box;
+    padding: 6px;
+    box-shadow: none;
+    border: 1px solid transparent;
+  }
+  .filters__colors button[aria-pressed="true"] {
+    box-shadow: none;
+    border-color: var(--ink);
+  }
+  .looks__pin {
+    width: 48px;
+    height: 48px;
+    margin: -24px 0 0 -24px;
+  }
+}
+@media (max-width: 999px) {
+  .hero__cta-long {
+    display: none;
+  }
+  .hero__cta .link {
+    white-space: nowrap;
+  }
+  .hero__cta {
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+}
+@media (max-width: 520px) {
+  .product__thumbs button {
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    padding-inline: 2px;
+  }
+  .pcard__badge {
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+    padding: 5px 8px;
+    left: 8px;
+    top: 8px;
+  }
+  .qadd {
+    right: 8px;
+  }
+}
